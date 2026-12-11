@@ -1,0 +1,21 @@
+pipeline:
+  name: enterprise-lakehouse-genai
+  environment: ${APP_ENV:-local}
+  source:
+    type: rest_api
+    base_url: ${API_BASE_URL:-https://jsonplaceholder.typicode.com}
+    resource: posts
+    pagination: offset_limit
+  layers:
+    bronze: /Volumes/${catalog}/${schema}/bronze/posts
+    silver: /Volumes/${catalog}/${schema}/silver/posts
+    gold: /Volumes/${catalog}/${schema}/gold/user_post_metrics
+  quality:
+    quarantine_invalid_records: true
+    fail_on_schema_drift: true
+  reliability:
+    max_retries: 3
+    retry_backoff: exponential
+    idempotency_key: id
+  sla:
+    max_duration_minutes: 30

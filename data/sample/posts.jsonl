@@ -1,0 +1,2 @@
+{"id":1,"userId":1,"title":"sample enterprise data platform","body":"This is a sample record for validating the lakehouse pipeline.","_ingested_at":"20261210T100000Z","_source":"sample"}
+{"id":2,"userId":1,"title":"data quality and reliability","body":"A second sample record for the silver and gold transformations.","_ingested_at":"20261210T100000Z","_source":"sample"}

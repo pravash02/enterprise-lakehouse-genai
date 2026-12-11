@@ -1,0 +1,30 @@
+bundle:
+  name: enterprise-lakehouse-genai
+
+variables:
+  catalog:
+    default: main
+  schema:
+    default: enterprise
+
+resources:
+  jobs:
+    medallion_pipeline:
+      name: ${bundle.target}-enterprise-medallion-pipeline
+      tasks:
+        - task_key: medallion_transform
+          notebook_task:
+            notebook_path: ../databricks/medallion_job.py
+          new_cluster:
+            spark_version: "14.3.x-scala2.12"
+            node_type_id: "Standard_DS3_v2"
+            num_workers: 2
+
+targets:
+  dev:
+    default: true
+    mode: development
+  prod:
+    mode: production
+    run_as:
+      service_principal_name: ${var.service_principal_name}
